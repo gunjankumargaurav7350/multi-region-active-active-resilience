@@ -9,13 +9,13 @@ variable "profile_name" {
 }
 
 variable "sku_name" {
-  type        = string
-  default     = "Premium_AzureFrontDoor"
+  type    = string
+  default = "Premium_AzureFrontDoor"
 }
 
 variable "tags" {
-  type        = map(string)
-  default     = {}
+  type    = map(string)
+  default = {}
 }
 
 variable "endpoints" {

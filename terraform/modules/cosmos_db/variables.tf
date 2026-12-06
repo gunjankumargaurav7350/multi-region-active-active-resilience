@@ -14,23 +14,23 @@ variable "account_name" {
 }
 
 variable "kind" {
-  type        = string
-  default     = "GlobalDocumentDB"
+  type    = string
+  default = "GlobalDocumentDB"
 }
 
 variable "enable_multiple_write_locations" {
-  type        = bool
-  default     = true
+  type    = bool
+  default = true
 }
 
 variable "enable_automatic_failover" {
-  type        = bool
-  default     = true
+  type    = bool
+  default = true
 }
 
 variable "consistency_level" {
-  type        = string
-  default     = "Session"
+  type    = string
+  default = "Session"
 }
 
 variable "geo_locations" {
@@ -42,6 +42,6 @@ variable "geo_locations" {
 }
 
 variable "tags" {
-  type        = map(string)
-  default     = {}
+  type    = map(string)
+  default = {}
 }

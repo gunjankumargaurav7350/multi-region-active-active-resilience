@@ -22,8 +22,8 @@ variable "tags" {
 
 variable "front_door_profiles" {
   type = map(object({
-    sku_name  = optional(string, "Premium_AzureFrontDoor")
-    tags      = optional(map(string), {})
+    sku_name = optional(string, "Premium_AzureFrontDoor")
+    tags     = optional(map(string), {})
     endpoints = optional(map(object({
       tags = optional(map(string), {})
     })), {})
@@ -49,7 +49,7 @@ variable "cosmos_db_accounts" {
     geo_locations = optional(list(object({
       location          = string
       failover_priority = number
-    })), [
+      })), [
       {
         location          = "eastus"
         failover_priority = 0
