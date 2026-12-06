@@ -20,48 +20,59 @@
 
 For mission-critical enterprise systems, regional cloud outages must not cause downtime. **Multi-Region Active-Active Resilience** was designed and implemented by **Gunjan Kumar Gaurav** to deliver **99.999% SLA (Five Nines)** with near-zero RTO and RPO.
 
-```
-                  [ Global Users & API Clients ]
-                                |
-                                v
-          [ Azure Front Door Premium (Anycast Routing) ]
-                                |
-         +----------------------+----------------------+
-         |                                             |
-         v (Low-Latency Origin Routing)                v
-[ Primary Region: East US ]                 [ Secondary Region: West Europe ]
-• AKS Cluster / App Service                 • AKS Cluster / App Service
-• In-Region Private Endpoints               • In-Region Private Endpoints
-         \                                             /
-          \                                           /
-           v                                         v
-         [ Azure Cosmos DB: Multi-Region Multi-Master Write ]
-         • Bi-directional real-time replication with Session Consistency
-```
-
----
-
-## ⚡ Core Architectural Capabilities
-
-* **Active-Active Bi-Directional Processing:** Both regions process live write and read transactions simultaneously.
-* **Instant Region Evacuation:** If telemetry indicates latency degradation in one geography, Front Door immediately shifts 100% of ingress to the secondary region.
-* **Data Conflict Resolution:** Cosmos DB Last-Write-Wins (LWW) and custom stored procedure conflict resolution.
-
----
-
-## 📁 Repository Structure
-
-```
+```text
 multi-region-active-active-resilience/
+├── .github/workflows/terraform-ci-cd.yml
+├── azure-pipelines.yml
 ├── chaos-dr-drills/
-│   └── automated_region_evacuation.ps1   # Regional evacuation simulation script
+│   └── automated_region_evacuation.ps1
 ├── terraform/
-│   ├── front_door.tf                     # Front Door Premium and Cosmos DB multi-write
+│   ├── main.tf
 │   ├── variables.tf
-│   └── outputs.tf
+│   ├── outputs.tf
+│   └── modules/
+│       ├── cosmos_db/
+│       └── front_door/
 └── README.md
 ```
 
+---
+
+## Step-by-Step Execution Guide
+
+### Prerequisites
+- **Terraform** `>= 1.5.0`
+- **Azure CLI** (`az`) & **PowerShell** `7+` / `5.1` (for DR drill script)
+
+### Execution Steps
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/gunjankumargaurav7350/multi-region-active-active-resilience.git
+   cd multi-region-active-active-resilience
+   ```
+2. **Authenticate with Azure CLI**
+   ```bash
+   az login
+   az account set --subscription "<SUBSCRIPTION_ID>"
+   ```
+3. **Format, initialize, and validate Parent + Child modules**
+   ```bash
+   terraform -chdir=terraform fmt -check -recursive
+   terraform -chdir=terraform init -backend=false
+   terraform -chdir=terraform validate
+   ```
+4. **Plan & deploy multi-region Front Door + Cosmos DB**
+   ```bash
+   terraform -chdir=terraform plan -out=tfplan
+   terraform -chdir=terraform apply tfplan
+   ```
+5. **Run automated regional evacuation DR drill**
+   ```powershell
+   ./chaos-dr-drills/automated_region_evacuation.ps1
+   ```
+6. **CI/CD & Teardown**
+   - CI checks: [.github/workflows/terraform-ci-cd.yml](./.github/workflows/terraform-ci-cd.yml) and [azure-pipelines.yml](./azure-pipelines.yml).
+   - Cleanup: `terraform -chdir=terraform destroy`.
 ---
 
 ## 👤 Architect & Author
