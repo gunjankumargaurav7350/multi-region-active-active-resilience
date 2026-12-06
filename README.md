@@ -78,5 +78,5 @@ multi-region-active-active-resilience/
 ## 👤 Architect & Author
 
 **Gunjan Kumar Gaurav**  
-*Senior Cloud Architect & DevSecOps Consultant*  
+*Cloud and DevOps Engineer*  
 [LinkedIn](https://www.linkedin.com/in/gunjan-gaurav) • [GitHub](https://github.com/gunjankumargaurav7350) • Email: `gunjankumargaurav7@gmail.com`
